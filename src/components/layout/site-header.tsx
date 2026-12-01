@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { DesktopNavigation } from "@/components/navigation/desktop-navigation";
 import { MobileNavigation } from "@/components/navigation/mobile-navigation";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 export function SiteHeader() {
   return (
     <>
@@ -56,6 +57,7 @@ export function SiteHeader() {
               aria-label="Available for selected work"
               title="Available for selected work"
             />
+            <ThemeToggle />
             <MobileNavigation />
           </div>
         </div>

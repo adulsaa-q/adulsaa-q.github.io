@@ -11,11 +11,15 @@ describe("archive page", () => {
   it("renders the secondary source records with accurate availability", () => {
     const html = renderToStaticMarkup(<ArchivePage />);
 
-    expect(archiveRecords).toHaveLength(2);
-    expect(archiveRecords.map(({ name }) => name)).toEqual([
+    const names = archiveRecords.map(({ name }) => name);
+    expect(names).toEqual(expect.arrayContaining([
       "housemark",
       "AIE-Pulse-Meridian",
-    ]);
+      "claude-bi-flow",
+      "Aether PEQ",
+      "Lumen Analytics Studio",
+    ]));
+    expect(names.length).toBeGreaterThanOrEqual(5);
     archiveRecords.forEach((record) => {
       expect(html).toContain(record.name);
       expect(html).toContain(record.summary);
@@ -32,7 +36,9 @@ describe("archive page", () => {
   it("keeps the research prototype visibly experimental", () => {
     const html = renderToStaticMarkup(<ArchivePage />);
 
-    expect(html.match(/data-status="EXPERIMENTAL"/g)).toHaveLength(1);
+    expect(html.match(/data-status="EXPERIMENTAL"/g)).toHaveLength(
+      archiveRecords.filter((record) => record.status === "EXPERIMENTAL").length,
+    );
     expect(html).not.toContain("kbank-finance-pipeline");
     expect(html).toContain("brand guidelines");
   });

@@ -3848,3 +3848,107 @@ h3,
     animation: none;
   }
 }
+
+/* ——— Lumen Quiet light ———
+   Warm pearl canvas, pastel aurora, deep-ink type, muted bronze italics.
+   Glass chrome stays light and thin; content plates stay near-opaque. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --surface-primary: oklch(0.975 0.012 88);
+  --surface-secondary: oklch(0.945 0.016 85);
+  --surface-raised: oklch(0.992 0.006 90);
+  --surface-inverse: oklch(0.220 0.030 70);
+  --surface-warm: oklch(0.955 0.022 75);
+  --surface-violet: oklch(0.950 0.018 300);
+  --text-primary: oklch(0.220 0.030 70);
+  --text-secondary: oklch(0.400 0.022 70);
+  --text-muted: oklch(0.480 0.016 70);
+  --text-inverse: oklch(0.975 0.012 88);
+  --line-soft: oklch(0.220 0.030 70 / 0.07);
+  --line-primary: oklch(0.220 0.030 70 / 0.12);
+  --line-strong: oklch(0.220 0.030 70 / 0.20);
+  --signal-primary: oklch(0.500 0.110 68);
+  --signal-information: oklch(0.460 0.100 68);
+  --signal-positive: oklch(0.430 0.080 188);
+  --signal-violet: oklch(0.420 0.140 292);
+  --signal-teal: oklch(0.430 0.080 188);
+  --scrim: oklch(0.220 0.030 70 / 0.45);
+}
+
+:root[data-theme="light"] .lumen-aurora {
+  opacity: 0.48;
+  filter: blur(3rem);
+}
+
+:root[data-theme="light"] .lumen-grain {
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme="light"] .site-header {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-theme="light"] .site-header__inner,
+:root[data-theme="light"] .menu-dialog,
+:root[data-theme="light"] .chrome-glass {
+  background: color-mix(in oklch, var(--surface-raised) 68%, transparent);
+  border-color: color-mix(in oklch, var(--surface-raised) 70%, var(--line-strong));
+  box-shadow:
+    inset 0 1px 0 var(--surface-raised),
+    0 10px 28px color-mix(in oklch, var(--text-primary) 8%, transparent);
+}
+
+:root[data-theme="light"] .content-plate,
+:root[data-theme="light"] .project-visual,
+:root[data-theme="light"] .artifact-card,
+:root[data-theme="light"] .project-lead-artifact .zoomable-image,
+:root[data-theme="light"] .work-card__thumb,
+:root[data-theme="light"] .work-card__thumb-fallback {
+  background: color-mix(in oklch, var(--surface-raised) 90%, var(--surface-secondary));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-theme="light"] .work-card__thumb--gold {
+  background:
+    radial-gradient(16rem 9rem at 30% 60%, color-mix(in oklch, var(--signal-primary) 18%, transparent), transparent 70%),
+    color-mix(in oklch, var(--surface-warm) 88%, var(--surface-raised));
+}
+
+:root[data-theme="light"] .work-card__thumb--violet {
+  background:
+    radial-gradient(16rem 9rem at 80% 50%, color-mix(in oklch, var(--signal-violet) 16%, transparent), transparent 70%),
+    color-mix(in oklch, var(--surface-violet) 88%, var(--surface-raised));
+}
+
+.theme-toggle {
+  border-color: color-mix(in oklch, var(--text-primary) 16%, transparent);
+  background: transparent;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+@supports not ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  :root[data-theme="light"] .site-header__inner,
+  :root[data-theme="light"] .menu-dialog,
+  :root[data-theme="light"] .chrome-glass {
+    background: color-mix(in oklch, var(--surface-raised) 85%, var(--surface-secondary));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme="light"] .site-header__inner,
+  :root[data-theme="light"] .menu-dialog,
+  :root[data-theme="light"] .chrome-glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface-primary);
+    border-color: var(--line-strong);
+    box-shadow: none;
+  }
+}

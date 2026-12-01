@@ -59,10 +59,10 @@ describe("site header", () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it("uses a dark-only header with an availability indicator instead of a theme toggle", () => {
+  it("keeps a theme toggle and an availability indicator in the header", () => {
     render(<SiteHeader />);
 
-    expect(screen.queryByRole("button", { name: /theme/i })).toBeNull();
+    expect(screen.getByRole("button", { name: /theme/i })).toBeTruthy();
     expect(screen.getByRole("img", { name: "Available for selected work" })).toBeTruthy();
   });
 });

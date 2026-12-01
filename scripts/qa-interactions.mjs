@@ -15,7 +15,13 @@ try {
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(base, { waitUntil: "networkidle" });
   await page.getByRole("link", { name: "Selected work" }).waitFor();
-  checks.push("Homepage hero renders without a theme toggle");
+  const themeToggle = page.getByRole("button", { name: /theme/i });
+  assert(await themeToggle.count());
+  await themeToggle.click();
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "light");
+  await themeToggle.click();
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), "dark");
+  checks.push("Homepage hero includes a theme toggle that switches light and dark");
   await page.getByRole("button", { name: "Open menu" }).tap();
   assert(await page.locator("main").evaluate(element => element.inert));
   await page.keyboard.press("Shift+Tab");

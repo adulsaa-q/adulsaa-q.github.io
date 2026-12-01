@@ -406,3 +406,8 @@
 }
 
 .sectionEnd :global(.text-link)::after { display: none; }
+
+:global(:root[data-theme="light"]) .bento article {
+  background: color-mix(in oklch, var(--surface-raised) 88%, var(--surface-secondary));
+  border-color: color-mix(in oklch, var(--text-primary) 12%, transparent);
+}

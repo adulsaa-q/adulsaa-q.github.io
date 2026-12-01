@@ -1,3 +1,4 @@
+import { addedProjects } from "@/content/added-projects";
 import { githubProjects } from "@/content/github-projects";
 import { systemProjects } from "@/content/system-projects";
 import type { Project } from "@/types/project";
@@ -464,6 +465,7 @@ export const projects: Project[] = [
   helioStrap,
   financePipeline,
   amatis,
+  ...addedProjects,
   ...coreProjects.filter((project) => project.slug !== "finance-etl-pipeline"),
 ];
 

@@ -11,6 +11,7 @@ const PRESETS: Record<string, { tone: Tone; kind: Kind }> = {
   "schema-map": { tone: "violet", kind: "flow" },
   "ai-brand-tracker": { tone: "gold", kind: "area" },
   "ai-command-center": { tone: "teal", kind: "flow" },
+  "schema-compass": { tone: "teal", kind: "flow" },
 };
 
 export function atmosphereFor(slug: string): { tone: Tone; kind: Kind } {
