@@ -19,6 +19,12 @@ describe("root metadata", () => {
     expect(metadata.description).toContain("ข้อมูล");
   });
 
+  it("includes the Google Search Console verification token on the root document", () => {
+    expect(metadata.verification).toMatchObject({
+      google: "tAWV98Kg6wgZ5kUEf0v0guG6SLJmE-z9x_MbLRkKaas",
+    });
+  });
+
   it("defines a canonical root and a local neutral social image", () => {
     expect(metadata.alternates).toMatchObject({
       canonical: "https://adulsaa-q.pages.dev/",
