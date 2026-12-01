@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Cookieless Cloudflare Web Analytics is enabled on the canonical Pages host via the project's built-in edge inject. The static export does not ship a second beacon.
+- The Google Search Console HTML-tag verification is published in the homepage document so the URL-prefix property can be verified.
 - Per-page Open Graph images (1200×630) in the Lumen Quiet / twin-glass style for the homepage, every work page, Notes, and Signal Desk.
 - A Notes section at `/notes` begins with the already-published 17 Nov 2026 LinkedIn post on proving an ETL refactor by row-level parity.
 - Signal Desk (`/lab/signal-desk`) is an interactive merchandising pulse desk with filters, KPI cards, and a chart, built on fully synthetic data.

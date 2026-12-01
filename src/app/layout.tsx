@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: canonicalUrl("/"),
   },
+  verification: {
+    google: "tAWV98Kg6wgZ5kUEf0v0guG6SLJmE-z9x_MbLRkKaas",
+  },
   openGraph: {
     title: "Adul Sa-a / Q — Data, BI & Automation",
     description:
