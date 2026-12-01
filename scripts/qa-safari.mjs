@@ -53,7 +53,13 @@ try {
   interactions.push("Native dialog open and close");
   assert(await execute('return !!document.querySelector(\'a[href="mailto:adulsaa.q@gmail.com"]\')'));
   interactions.push("Native email contact present");
-  assert(!results.some(result => result.violations.length || result.responsive.some(size => size.overflow)));
+  const failures = results.filter(
+    (result) => result.violations.length || result.responsive.some((size) => size.overflow),
+  );
+  if (failures.length) {
+    console.error("Safari QA failures:\n" + JSON.stringify(failures, null, 2));
+  }
+  assert.equal(failures.length, 0, "Safari reported accessibility or overflow failures");
 } finally {
   await writeFile(path.join(output, "safari.json"), JSON.stringify({ base, capabilities: session.capabilities, results, interactions }, null, 2));
   await command(prefix, undefined, "DELETE");
