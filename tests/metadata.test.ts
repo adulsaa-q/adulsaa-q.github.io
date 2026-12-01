@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { metadata } from "@/app/layout";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
+import { notes } from "@/content/notes";
 import { projects } from "@/content/projects";
 import { canonicalUrl } from "@/lib/site-url";
 
@@ -51,11 +52,14 @@ describe("canonical URL strategy", () => {
   it("lists all stable and project routes in the sitemap", () => {
     const urls = sitemap().map(({ url }) => url);
 
-    for (const route of ["/", "/work", "/services", "/archive", "/about", "/contact"]) {
+    for (const route of ["/", "/work", "/notes", "/lab/signal-desk", "/services", "/archive", "/about", "/contact"]) {
       expect(urls).toContain(canonicalUrl(route));
     }
     projects.forEach(({ slug }) => {
       expect(urls).toContain(canonicalUrl(`/work/${slug}`));
+    });
+    notes.forEach(({ slug }) => {
+      expect(urls).toContain(canonicalUrl(`/notes/${slug}`));
     });
   });
 
@@ -63,6 +67,21 @@ describe("canonical URL strategy", () => {
     expect(robots()).toEqual({
       rules: { userAgent: "*", allow: "/" },
       sitemap: canonicalUrl("/sitemap.xml"),
+    });
+  });
+});
+
+
+describe("per-page Open Graph images", () => {
+  it("points the homepage card at the committed 1200x630 social image", () => {
+    expect(metadata.openGraph).toMatchObject({
+      images: [
+        expect.objectContaining({
+          url: "https://adulsaa-q.pages.dev/og/q-portfolio.png",
+          width: 1200,
+          height: 630,
+        }),
+      ],
     });
   });
 });

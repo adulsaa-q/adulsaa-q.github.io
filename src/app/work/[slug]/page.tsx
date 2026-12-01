@@ -40,6 +40,8 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     description: project.summary,
     path: `/work/${project.slug}`,
     type: "article",
+    image: `/og/work-${project.slug}.png`,
+    imageAlt: `${project.name} — a selected system by Adul Sa-a / Q`,
   });
 }
 

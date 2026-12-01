@@ -13,7 +13,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "check:links": "node scripts/check-links.mjs",
-    "images:optimize": "node scripts/optimize-images.mjs"
+    "images:optimize": "node scripts/optimize-images.mjs",
+    "images:og": "node scripts/generate-og.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

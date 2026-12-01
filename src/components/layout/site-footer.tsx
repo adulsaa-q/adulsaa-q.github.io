@@ -38,7 +38,7 @@ export function SiteFooter() {
 
       <div className="site-footer__base">
         <p>© {new Date().getFullYear()} Q / Adul Sa-a — Data, BI &amp; Automation</p>
-        <p lang="en">Static build. No trackers.</p>
+        <p lang="en">Static build. Cookieless Cloudflare Web Analytics on the canonical host.</p>
       </div>
     </footer>
   );

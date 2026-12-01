@@ -17,6 +17,7 @@ describe("site header", () => {
     );
     for (const [name, href] of [
       ["Work", "/work"],
+      ["Notes", "/notes"],
       ["Services", "/services"],
       ["About", "/about"],
       ["Contact", "/contact"],

@@ -51,5 +51,7 @@ describe("lab page", () => {
     // Recovery / forward links
     expect(html).toContain('href="/work"');
     expect(html).toContain('href="/method"');
+    expect(html).toContain('href="/lab/signal-desk"');
+    expect(html).toContain("Signal Desk");
   });
 });
