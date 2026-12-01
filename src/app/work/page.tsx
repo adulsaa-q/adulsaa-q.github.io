@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { projects } from "@/content/projects";
 import { textLang } from "@/lib/i18n";
+import { AtmosphereChart, atmosphereFor } from "@/components/media/atmosphere-pane";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
@@ -40,17 +41,21 @@ export default function WorkPage() {
               </div>
 
               {project.artifacts.find((artifact) => artifact.src)?.src ? (
-                <Link href={`/work/${project.slug}`} className="work-card__thumb" aria-label={`View ${project.name}`}>
+                <Link href={`/work/${project.slug}`} className={`work-card__thumb work-card__thumb--${atmosphereFor(project.slug).tone}`} aria-label={`View ${project.name}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
+                    className="sr-only"
                     src={project.artifacts.find((artifact) => artifact.src)!.src}
                     alt=""
                     width={320}
                     height={180}
                   />
+                  <AtmosphereChart {...atmosphereFor(project.slug)} />
                 </Link>
               ) : (
-                <div className="work-card__thumb-fallback" aria-hidden="true" />
+                <div className={`work-card__thumb-fallback work-card__thumb--${atmosphereFor(project.slug).tone}`} aria-hidden="true">
+                  <AtmosphereChart {...atmosphereFor(project.slug)} />
+                </div>
               )}
 
               <div className="work-card__main">
@@ -68,11 +73,11 @@ export default function WorkPage() {
 
                 <p className="work-card__summary">{project.summary}</p>
 
-                <p className="work-card__stack" aria-label={`${project.name} technology stack`}>
+                <p className="work-card__stack sr-only" aria-label={`${project.name} technology stack`}>
                   {project.stack.join(" · ")}
                 </p>
 
-                <div className="work-card__details">
+                <div className="work-card__details sr-only">
                   <p className="work-card__impact-line">
                     <strong className="work-card__meta-label">What it enables:</strong> {project.impact}
                   </p>

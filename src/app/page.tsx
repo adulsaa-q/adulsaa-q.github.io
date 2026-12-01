@@ -3,6 +3,7 @@ import Link from "next/link";
 import { contact, contactEmail } from "@/content/contact";
 import { projects } from "@/content/projects";
 import { textLang } from "@/lib/i18n";
+import { AtmosphereChart, atmosphereFor } from "@/components/media/atmosphere-pane";
 import styles from "./home.module.css";
 
 const selectedSlugs = ["helio-strap", "ecommerce-sales-pipeline", "finance-etl-pipeline"] as const;
@@ -53,6 +54,24 @@ export default function Home() {
         </div>
       </section>
 
+
+      <section className={styles.bento} aria-label="At a glance">
+        <article>
+          <p className={styles.eyebrow}>Identity</p>
+          <h2>Adul Sa-a / Q</h2>
+          <p>Data, BI and automation. Built in Bangkok, written so the next person can follow the work.</p>
+        </article>
+        <article>
+          <p className={styles.eyebrow}>Now</p>
+          <h2>Available for selected work</h2>
+          <p>Bangkok · UTC+7. I take on a few reporting, modeling, and pipeline engagements at a time.</p>
+        </article>
+        <article>
+          <p className={styles.eyebrow}>Toolkit</p>
+          <h2>Power BI, SQL, Python</h2>
+          <p>Power Query and DAX for reporting models. PostgreSQL and Python when the work needs a pipeline.</p>
+        </article>
+      </section>
       <section className={styles.work} aria-labelledby="selected-work">
         <div className={styles.sectionHeading}>
           <h2 id="selected-work">Selected systems</h2>
@@ -99,8 +118,9 @@ export default function Home() {
               <div className={`${styles.pane} ${paneClass[project.slug] ?? styles.paneTeal}`}>
                 {lead?.src ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={lead.src} alt={lead.alt} width={640} height={168} />
+                  <img className="sr-only" src={lead.src} alt={lead.alt} width={640} height={168} />
                 ) : null}
+                <AtmosphereChart {...atmosphereFor(project.slug)} />
               </div>
             </article>
           );
