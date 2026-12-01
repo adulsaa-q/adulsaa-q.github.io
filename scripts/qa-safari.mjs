@@ -46,7 +46,7 @@ try {
     }
   }
   await command(`${prefix}/url`, { url: new URL("/work/ecommerce-sales-pipeline/", base).href });
-  await execute('document.querySelector("button[aria-label*=\"Enlarge\"]").click()');
+  await execute('document.querySelector(".zoomable-image").click()');
   assert.equal(await execute('return document.querySelectorAll("dialog[open]").length'), 1);
   await execute('document.querySelector("dialog[open] form button").click()');
   assert.equal(await execute('return document.querySelectorAll("dialog[open]").length'), 0);
