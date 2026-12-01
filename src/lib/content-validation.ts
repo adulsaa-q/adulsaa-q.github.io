@@ -16,7 +16,17 @@ export function validateProjects(projects: Project[]): string[] {
     }
 
     if (project.status === "FEATURED" && !project.repository) {
-      errors.push(`${project.slug}: featured projects require a repository URL`);
+      const disclosesPrivate = project.limitations.some((item) =>
+        /private|not public|no public|source is private/i.test(item),
+      );
+      if (!disclosesPrivate) {
+        errors.push(
+          `${project.slug}: featured work without a public repository must state that the source is private`,
+        );
+      }
+      if (project.evidence.some((item) => item.class.startsWith("VERIFIED_"))) {
+        errors.push(`${project.slug}: verified evidence requires a public repository`);
+      }
     }
 
     project.evidence.forEach((item, index) => {

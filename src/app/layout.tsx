@@ -2,8 +2,10 @@ import "./fonts.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { SiteAurora } from "@/components/layout/site-aurora";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { JsonLd } from "@/components/seo/json-ld";
 import { socialImage } from "@/lib/metadata";
 import { canonicalUrl } from "@/lib/site-url";
@@ -58,11 +60,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){var t=null;try{t=localStorage.getItem('q-theme')}catch(_){}if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;})();",
+              "(function(){try{var t=localStorage.getItem('q-theme');if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}})();",
           }}
         />
       </head>
       <body>
+        <SiteAurora />
         {/* Forward the legacy github.io host to the canonical Cloudflare origin. */}
         <script
           dangerouslySetInnerHTML={{
@@ -74,6 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        <RevealOnScroll />
       </body>
     </html>
   );

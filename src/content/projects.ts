@@ -1,9 +1,11 @@
+import { addedProjects } from "@/content/added-projects";
 import { githubProjects } from "@/content/github-projects";
+import { systemProjects } from "@/content/system-projects";
 import type { Project } from "@/types/project";
 
 import { validateProjects } from "@/lib/content-validation";
 
-export const projects: Project[] = [
+const coreProjects: Project[] = [
   {
     slug: "ecommerce-sales-pipeline",
     name: "Multi‑Channel E‑commerce Sales Pipeline",
@@ -84,23 +86,30 @@ export const projects: Project[] = [
     artifacts: [
       {
         type: "SCREENSHOT",
-        src: "/images/ecommerce/data-model-overview-1.png",
-        alt: "Power BI e-commerce dashboard showing marketplace filters, reporting KPIs and charts.",
-        caption: "Committed project artifact. Figures are demonstration data.",
-        reconstructed: false,
+        src: "/images/ecommerce-restyled/overview.png",
+        alt: "Dark restyled marketplace overview with synthetic GMV, order, AOV and ad-spend tiles, a daily GMV trend and a three-channel mix.",
+        caption: "Restyled demonstration plate using the Power BI Design KB dark theme. Figures are synthetic, not client performance.",
+        reconstructed: true,
+      },
+      {
+        type: "SCREENSHOT",
+        src: "/images/ecommerce-restyled/daily-mix.png",
+        alt: "Dark restyled daily-and-mix plate with synthetic channel trends and a contribution table for Shopee, Lazada and ads-assist.",
+        caption: "Restyled demonstration plate. Equal elapsed-day windows; figures are synthetic.",
+        reconstructed: true,
+      },
+      {
+        type: "SCREENSHOT",
+        src: "/images/ecommerce-restyled/heatmap.png",
+        alt: "Dark restyled hourly order-intensity heatmap for a synthetic week, with peaks around midday and late evening.",
+        caption: "Restyled demonstration plate. Hourly intensity is invented for layout.",
+        reconstructed: true,
       },
       {
         type: "SCREENSHOT",
         src: "/images/ecommerce/data-model-overview-2.png",
-        alt: "Dashboard overview page with elapsed-day revenue and ad-spend comparison tiles, a daily sales line chart for Shopee and Lazada, a top-five product bar chart and a platform comparison bar.",
-        caption: "Overview page: equal elapsed-day comparison, daily sales and product mix. Demonstration data.",
-        reconstructed: false,
-      },
-      {
-        type: "SCREENSHOT",
-        src: "/images/ecommerce/data-model-overview-5.png",
-        alt: "Dashboard detail page with an hourly order performance combo chart, a platform share donut and a day-of-week by hour order heatmap table.",
-        caption: "Detail page: hourly and day-of-week order patterns by platform. Demonstration data.",
+        alt: "Original committed Power BI overview page with elapsed-day revenue and ad-spend tiles, a daily sales line chart, a product bar chart and a platform comparison.",
+        caption: "Original committed project artifact, retained as evidence. Figures are demonstration data. The plates above are a later visual restyle, not a new result.",
         reconstructed: false,
       },
     ],
@@ -199,18 +208,18 @@ export const projects: Project[] = [
   },
   {
     slug: "finance-etl-pipeline",
-    name: "Finance ETL Pipeline",
-    displayTitle: "From e-statement PDF to an auditable data pipeline",
+    name: "Personal Finance Pipeline",
+    displayTitle: "จากไฟล์สเตทเมนต์ถึงคลังข้อมูลที่ตรวจซ้ำได้ โดยไม่โชว์ยอดจริง",
     kind: "Pipeline case study",
     status: "FEATURED",
     summary:
-      "A Python pipeline design for extracting KBank e-statements, validating transactions, loading PostgreSQL idempotently and preserving operational audit records.",
+      "A personal finance pipeline: statement files are parsed and validated, loaded idempotently into a structured store, and read from a downstream review surface. Amounts never appear on this site.",
     context:
       "Spreadsheet-based processes can create incompatible layouts and weak traceability when repeated scripts write directly to reporting surfaces.",
     problem:
       "A financial-data workflow needs a database source of truth, repeatable parsing, explicit validation tiers and a recoverable audit trail.",
     impact:
-      "Creates a repeatable path from statement input to validated, traceable records, reducing ambiguity when financial-data loads are retried or reviewed.",
+      "Creates a repeatable path from a statement file to a reviewable record, with validation tiers and an audit trail. The current review surface is private; an earlier public implementation remains inspectable.",
     constraints: [
       "Current parser scope is KBank PDF statements plus a basic generic fallback.",
       "Statements, transaction data, email content and error payloads are sensitive and are never displayed on this portfolio.",
@@ -277,15 +286,17 @@ export const projects: Project[] = [
       },
     ],
     limitations: [
-      "KBank-specific parser scope; do not imply broad multi-bank production support.",
-      "No public evidence of a successful finance ETL workflow run with live credentials.",
+      "Parser scope is one bank's e-statement layout; do not imply broad multi-bank production support.",
+      "The current review surface is private. The linked public repository is an earlier, inspectable implementation of the same pipeline idea.",
+      "No balances, transaction lists or live credentials are shown on this site.",
       "No claim of encryption-at-rest, retention/deletion, RLS, masking or production access-control policy.",
     ],
     artifacts: [
       {
         type: "SYSTEM_DIAGRAM",
-        alt: "Reconstructed data flow from statement email and PDF parsing through validation, PostgreSQL audit records and optional reporting export.",
-        caption: "Reconstructed from implementation; no financial record is shown.",
+        src: "/images/finance/flow.png",
+        alt: "Architecture plate showing four stages — ingest, validate, store and review — with an explicit boundary that no balances or transactions are displayed.",
+        caption: "Architecture illustration only. No balances, transaction lists or personal identifiers are shown.",
         reconstructed: true,
       },
     ],
@@ -442,6 +453,20 @@ export const projects: Project[] = [
     repository: "https://github.com/adulsaa-q/schema-map",
   },
   ...githubProjects,
+];
+
+const [helioStrap, amatis] = systemProjects;
+const financePipeline = coreProjects.find((project) => project.slug === "finance-etl-pipeline");
+if (!financePipeline) {
+  throw new Error("finance-etl-pipeline is missing from the core project list");
+}
+
+export const projects: Project[] = [
+  helioStrap,
+  financePipeline,
+  amatis,
+  ...addedProjects,
+  ...coreProjects.filter((project) => project.slug !== "finance-etl-pipeline"),
 ];
 
 const validationErrors = validateProjects(projects);

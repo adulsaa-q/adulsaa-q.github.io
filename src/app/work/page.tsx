@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { projects } from "@/content/projects";
 import { textLang } from "@/lib/i18n";
+import { AtmosphereChart, atmosphereFor } from "@/components/media/atmosphere-pane";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
@@ -16,12 +17,12 @@ export default function WorkPage() {
     <main id="main-content" tabIndex={-1} className="page-shell">
       <header className="page-intro">
         <div>
-          <p className="eyebrow">Selected projects / Public source</p>
+          <p className="eyebrow">Selected projects</p>
           <h1>Work</h1>
         </div>
         <p className="page-intro__note">
-          Reporting, data pipelines, internal tools and AI workflows. Explore what
-          I built, the decisions behind it, and the public source on GitHub.
+          Reporting, data pipelines, internal tools and AI workflows. Each case
+          includes artifacts and clear limits. Public source is linked when one exists.
         </p>
       </header>
 
@@ -39,6 +40,24 @@ export default function WorkPage() {
                 <span className="work-card__kind">{project.kind}</span>
               </div>
 
+              {project.artifacts.find((artifact) => artifact.src)?.src ? (
+                <Link href={`/work/${project.slug}`} className={`work-card__thumb work-card__thumb--${atmosphereFor(project.slug).tone}`} aria-label={`View ${project.name}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className="sr-only"
+                    src={project.artifacts.find((artifact) => artifact.src)!.src}
+                    alt=""
+                    width={320}
+                    height={180}
+                  />
+                  <AtmosphereChart {...atmosphereFor(project.slug)} />
+                </Link>
+              ) : (
+                <div className={`work-card__thumb-fallback work-card__thumb--${atmosphereFor(project.slug).tone}`} aria-hidden="true">
+                  <AtmosphereChart {...atmosphereFor(project.slug)} />
+                </div>
+              )}
+
               <div className="work-card__main">
                 <div className="work-card__header">
                   <h2>
@@ -54,11 +73,11 @@ export default function WorkPage() {
 
                 <p className="work-card__summary">{project.summary}</p>
 
-                <p className="work-card__stack" aria-label={`${project.name} technology stack`}>
+                <p className="work-card__stack sr-only" aria-label={`${project.name} technology stack`}>
                   {project.stack.join(" · ")}
                 </p>
 
-                <div className="work-card__details">
+                <div className="work-card__details sr-only">
                   <p className="work-card__impact-line">
                     <strong className="work-card__meta-label">What it enables:</strong> {project.impact}
                   </p>
@@ -76,14 +95,18 @@ export default function WorkPage() {
                 >
                   <span aria-hidden="true">↗</span>
                 </Link>
-                <a
-                  className="source-link"
-                  href={project.repository}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub source
-                </a>
+                {project.repository ? (
+                  <a
+                    className="source-link"
+                    href={project.repository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub source
+                  </a>
+                ) : (
+                  <span className="source-unavailable">Source is private</span>
+                )}
               </div>
             </article>
           );

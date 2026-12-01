@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased] - 2026-12-01
+
+### Changed
+- A warm ivory light theme is available beside Lumen Quiet dark: deep-ink serif, muted bronze italics, pastel aurora, and light glass chrome. Dark remains the default; a saved choice or prefers-color-scheme is respected.
+- Schema Compass is added as a Work case (public source). Lab also lists claude-bi-flow, Aether PEQ, and a private Lumen Analytics Studio demo described without organisational data.
+- Visual system is now Lumen Quiet: near-black ground, aurora glow, gold italic serif, and sparse work rows. The light-theme toggle is removed; this look is dark-only.
+- Twin-glass chrome is mixed in: the nav bar and menu overlay use a 16px blurred glass that refracts the aurora; content, tables and charts sit on near-opaque plates with no blur, a solid fallback, and a contrast-more path that drops the blur.
+- Homepage hero is typographic rather than a dashboard plate. Selected work and the Work index use short copy and a single synthetic chart on an atmospheric pane; the long narrative stays on the case pages.
+- E-commerce reporting plates were restyled as demonstration artifacts. Original committed artifacts remain as evidence.
+- Personal finance case study now describes the current pipeline architecture and replaces the Lab "unavailable" listing. No amounts are shown.
+- Dependency patches: Next.js 16.4.6, React 19.3.1, eslint-config-next 16.4.6, sharp 0.35.6. Display type uses Cormorant Garamond and Outfit, with IBM Plex Sans Thai kept for Thai copy.
+
+### Added
+- Case studies for the Helio Strap lakehouse (synthetic metrics only) and AMATIS (demo replay only).
+- A sanitized Power BI Design KB case is prepared in the repository but is flagged off and kept out of navigation pending publication approval.
+
+### Fixed
+- Accessible names for the wordmark, footer mark, and Zoom controls now include the visible label text.
+
 ## [2.0.0] - 2026-09-06
 
 ### Major Redesign: The Observable System

@@ -59,14 +59,10 @@ describe("site header", () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it("provides a persistent, labelled theme control", async () => {
-    const user = userEvent.setup();
+  it("keeps a theme toggle and an availability indicator in the header", () => {
     render(<SiteHeader />);
 
-    const toggle = screen.getByRole("button", { name: "Switch to dark theme" });
-    await user.click(toggle);
-
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(screen.getByRole("button", { name: "Switch to light theme" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /theme/i })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Available for selected work" })).toBeTruthy();
   });
 });

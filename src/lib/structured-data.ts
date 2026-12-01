@@ -39,7 +39,7 @@ export function creativeWorkSchema(project: Project): JsonLdObject {
     inLanguage: ["th-TH", "en"],
     keywords: project.stack.join(", "),
     about: project.services,
-    isBasedOn: project.repository,
+    ...(project.repository ? { isBasedOn: project.repository } : {}),
     creator: { "@type": "Person", name: identity.name, url: identity.url },
     isAccessibleForFree: true,
   };

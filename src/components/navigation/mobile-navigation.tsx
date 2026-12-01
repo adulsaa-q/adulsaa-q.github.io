@@ -26,7 +26,7 @@ export function MobileNavigation() {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const background = Array.from(document.querySelectorAll<HTMLElement>("main, footer, .desktop-navigation, .wordmark, .theme-toggle"));
+    const background = Array.from(document.querySelectorAll<HTMLElement>("main, footer, .desktop-navigation, .wordmark, .availability-dot, .theme-toggle"));
     const previousInert = background.map((element) => element.inert);
     background.forEach((element) => { element.inert = true; });
     const dialog = dialogRef.current;

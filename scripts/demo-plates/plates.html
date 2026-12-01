@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Synthetic demonstration plates</title>
+<style>
+  @font-face {
+    font-family: "IBM Plex Sans";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/IBM%20Plex%20Sans/IBMPlexSans-VariableFont_wdth,wght.ttf") format("truetype");
+    font-weight: 100 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/IBM%20Plex%20Mono/IBMPlexMono-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("file:///usr/share/fonts/truetype/sand-box/google/IBM%20Plex%20Mono/IBMPlexMono-Medium.ttf") format("truetype");
+    font-weight: 500;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #05070d; }
+  .plate {
+    width: 1280px;
+    height: 720px;
+    background: #0B1020;
+    color: #E6EAF5;
+    font-family: "IBM Plex Sans", sans-serif;
+    display: grid;
+    grid-template-rows: 56px 1fr 28px;
+    overflow: hidden;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    border-bottom: 1px solid #252D45;
+    background: #0E1528;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .mark {
+    width: 10px; height: 10px; border-radius: 2px;
+    background: #22D3EE; box-shadow: 0 0 12px #22D3EE88;
+  }
+  .title { font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+  .sub { color: #8B93A7; font-size: 12px; margin-top: 2px; }
+  .pills { display: flex; gap: 8px; }
+  .pill {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid #252D45; color: #8B93A7; border-radius: 999px;
+    padding: 5px 10px;
+  }
+  .pill.on { color: #0B1020; background: #22D3EE; border-color: #22D3EE; font-weight: 600; }
+  .body { padding: 20px 24px 16px; display: flex; flex-direction: column; gap: 16px; }
+  .kpis { display: grid; gap: 12px; }
+  .kpis.n4 { grid-template-columns: repeat(4, 1fr); }
+  .kpis.n3 { grid-template-columns: repeat(3, 1fr); }
+  .card {
+    background: #151B2E;
+    border: 1px solid #252D45;
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .kpi-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #8B93A7;
+  }
+  .kpi-value { font-size: 28px; font-weight: 600; letter-spacing: -0.03em; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .kpi-delta { font-size: 12px; font-weight: 500; }
+  .good { color: #34D399; }
+  .bad { color: #F87171; }
+  .warn { color: #FBBF24; }
+  .muted { color: #8B93A7; }
+  .accent { color: #22D3EE; }
+  .row { display: grid; gap: 12px; flex: 1; min-height: 0; }
+  .row.two { grid-template-columns: 1.3fr 1fr; }
+  .row.wide { grid-template-columns: 1fr; }
+  .chart-title { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+  .foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; border-top: 1px solid #252D45; color: #8B93A7;
+    font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  /* sparkline */
+  .spark { display: flex; align-items: flex-end; gap: 3px; height: 28px; margin-top: 8px; }
+  .spark i { display: block; width: 6px; border-radius: 2px 2px 0 0; background: #22D3EE; opacity: 0.85; }
+  /* bars */
+  .bars { display: flex; align-items: flex-end; gap: 16px; height: 210px; padding-top: 8px; }
+  .bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; }
+  .bar .stack { width: 42px; border-radius: 6px 6px 2px 2px; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+  .bar .fill { width: 100%; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #67e8f9, #22D3EE); }
+  .bar .lbl { font-size: 11px; color: #8B93A7; }
+  /* heatmap */
+  .heat { display: grid; grid-template-columns: 36px repeat(24, 1fr); gap: 3px; }
+  .heat .h { font-size: 9px; color: #8B93A7; text-align: center; font-family: "IBM Plex Mono", monospace; }
+  .heat .d { font-size: 10px; color: #8B93A7; display: flex; align-items: center; }
+  .cell { height: 22px; border-radius: 3px; }
+  /* line chart via svg */
+  svg.line { width: 100%; height: 220px; display: block; }
+  /* table */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th { text-align: left; color: #8B93A7; font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 6px 0; border-bottom: 1px solid #252D45; }
+  td { padding: 8px 0; border-bottom: 1px solid #1c2438; }
+  td.num, th.num { text-align: right; }
+  /* flow */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; margin-top: 8px; }
+  .flow-step { background: #151B2E; border: 1px solid #252D45; border-radius: 14px; padding: 20px 18px; position: relative; }
+  .flow-step .n { font-family: "IBM Plex Mono", monospace; color: #22D3EE; font-size: 12px; letter-spacing: 0.1em; }
+  .flow-step h3 { font-size: 18px; margin: 10px 0 8px; }
+  .flow-step p { color: #8B93A7; font-size: 13px; line-height: 1.45; }
+  /* helio rings */
+  .metrics { display: grid; grid-template-columns: 280px 1fr; gap: 16px; flex: 1; }
+  /* amatis */
+  .status { display: inline-flex; align-items: center; gap: 6px; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: 0.08em; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #FBBF24; }
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .swatch { height: 88px; border-radius: 12px; border: 1px solid #252D45; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+  .swatch b { font-size: 13px; }
+  .swatch span { font-size: 11px; color: #8B93A7; }
+</style>
+</head>
+<body>
+
+<!-- 1. Ecommerce overview -->
+<section class="plate" data-plate="ecommerce-overview">
+  <div class="top">
+    <div class="brand">
+      <div>
+        <div class="title">Marketplace performance</div>
+        <div class="sub">Multi-channel reporting · demonstration model</div>
+      </div>
+    </div>
+    <div class="pills"><span class="pill">Shopee</span><span class="pill">Lazada</span><span class="pill on">All channels</span><span class="pill">Last 28 days</span></div>
+  </div>
+  <div class="body">
+    <div class="kpis n4">
+      <div class="card">
+        <div class="kpi-label">Gross merchandise</div>
+        <div class="kpi-value">฿12.4M</div>
+        <div class="kpi-delta good">▲ 8.4% vs prior 28 days</div>
+        <div class="spark"><i style="height:40%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:55%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:78%"></i></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Orders</div>
+        <div class="kpi-value">8,420</div>
+        <div class="kpi-delta good">▲ 5.1% vs prior 28 days</div>
+        <div class="spark"><i style="height:50%"></i><i style="height:46%"></i><i style="height:58%"></i><i style="height:60%"></i><i style="height:54%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:80%"></i></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Average order value</div>
+        <div class="kpi-value">฿1,472</div>
+        <div class="kpi-delta good">▲ 3.2% vs prior 28 days</div>
+        <div class="spark"><i style="height:60%"></i><i style="height:62%"></i><i style="height:58%"></i><i style="height:64%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:75%"></i></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Ad spend / GMV</div>
+        <div class="kpi-value">6.2%</div>
+        <div class="kpi-delta bad">▲ 0.4 pp vs prior 28 days</div>
+        <div class="spark"><i style="height:45%"></i><i style="height:50%"></i><i style="height:48%"></i><i style="height:55%"></i><i style="height:60%"></i><i style="height:58%"></i><i style="height:64%"></i><i style="height:70%"></i></div>
+      </div>
+    </div>
+    <div class="row two">
+      <div class="card">
+        <div class="chart-title">Daily GMV · all channels</div>
+        <svg class="line" viewBox="0 0 720 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#22D3EE" stop-opacity="0.35"/>
+              <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="55" x2="720" y2="55" stroke="#252D45" />
+          <line x1="0" y1="110" x2="720" y2="110" stroke="#252D45" />
+          <line x1="0" y1="165" x2="720" y2="165" stroke="#252D45" />
+          <path d="M0,150 C40,140 80,160 120,130 C160,100 200,145 240,120 C280,95 320,110 360,90 C400,70 440,100 480,80 C520,60 560,95 600,70 C640,55 680,80 720,50 L720,220 L0,220 Z" fill="url(#g1)"/>
+          <path d="M0,150 C40,140 80,160 120,130 C160,100 200,145 240,120 C280,95 320,110 360,90 C400,70 440,100 480,80 C520,60 560,95 600,70 C640,55 680,80 720,50" fill="none" stroke="#22D3EE" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="card">
+        <div class="chart-title">Channel mix</div>
+        <div class="bars">
+          <div class="bar"><div class="stack"><div class="fill" style="height:82%;background:linear-gradient(180deg,#67e8f9,#22D3EE)"></div></div><div class="lbl">Shopee</div></div>
+          <div class="bar"><div class="stack"><div class="fill" style="height:64%;background:linear-gradient(180deg,#c4b5fd,#A78BFA)"></div></div><div class="lbl">Lazada</div></div>
+          <div class="bar"><div class="stack"><div class="fill" style="height:38%;background:linear-gradient(180deg,#6ee7b7,#34D399)"></div></div><div class="lbl">Ads-assist</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Synthetic demonstration data · not client performance</span><span>Restyled with Power BI Design KB · Dark Mode</span></div>
+</section>
+
+<!-- 2. Ecommerce daily mix -->
+<section class="plate" data-plate="ecommerce-daily-mix">
+  <div class="top">
+    <div class="brand">
+      <div>
+        <div class="title">Daily &amp; mix</div>
+        <div class="sub">Equal elapsed-day windows · demonstration model</div>
+      </div>
+    </div>
+    <div class="pills"><span class="pill on">Comparable window</span><span class="pill">Incomplete month held out</span></div>
+  </div>
+  <div class="body">
+    <div class="row two" style="flex:1">
+      <div class="card">
+        <div class="chart-title">Orders by day and channel</div>
+        <svg class="line" viewBox="0 0 720 280" aria-hidden="true">
+          <line x1="40" y1="40" x2="700" y2="40" stroke="#252D45"/>
+          <line x1="40" y1="120" x2="700" y2="120" stroke="#252D45"/>
+          <line x1="40" y1="200" x2="700" y2="200" stroke="#252D45"/>
+          <path d="M40,180 C120,160 200,150 280,140 C360,120 440,130 520,100 C600,80 660,90 700,70" fill="none" stroke="#22D3EE" stroke-width="2.5"/>
+          <path d="M40,210 C120,200 200,190 280,185 C360,170 440,175 520,160 C600,150 660,155 700,145" fill="none" stroke="#A78BFA" stroke-width="2.5"/>
+          <text x="40" y="274" fill="#8B93A7" font-size="11" font-family="IBM Plex Mono">Day 1</text>
+          <text x="660" y="274" fill="#8B93A7" font-size="11" font-family="IBM Plex Mono">Day 28</text>
+        </svg>
+        <div style="display:flex;gap:16px;font-size:12px;color:#8B93A7"><span><i style="display:inline-block;width:10px;height:3px;background:#22D3EE;margin-right:6px"></i>Shopee</span><span><i style="display:inline-block;width:10px;height:3px;background:#A78BFA;margin-right:6px"></i>Lazada</span></div>
+      </div>
+      <div class="card">
+        <div class="chart-title">Contribution table</div>
+        <table>
+          <thead><tr><th>Channel</th><th class="num">GMV</th><th class="num">Orders</th><th class="num">Share</th></tr></thead>
+          <tbody>
+            <tr><td>Shopee</td><td class="num">฿7.1M</td><td class="num">4,860</td><td class="num accent">57%</td></tr>
+            <tr><td>Lazada</td><td class="num">฿4.2M</td><td class="num">2,810</td><td class="num">34%</td></tr>
+            <tr><td>Other / ads-assist</td><td class="num">฿1.1M</td><td class="num">750</td><td class="num">9%</td></tr>
+            <tr><td>All channels</td><td class="num">฿12.4M</td><td class="num">8,420</td><td class="num">100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Synthetic demonstration data · not client performance</span><span>Restyled with Power BI Design KB · Dark Mode</span></div>
+</section>
+
+<!-- 3. Ecommerce heatmap -->
+<section class="plate" data-plate="ecommerce-heatmap">
+  <div class="top">
+    <div class="brand">
+      <div>
+        <div class="title">Hourly order intensity</div>
+        <div class="sub">Local time · demonstration model</div>
+      </div>
+    </div>
+    <div class="pills"><span class="pill on">Orders</span><span class="pill">GMV</span></div>
+  </div>
+  <div class="body">
+    <div class="card" style="flex:1">
+      <div class="chart-title">When orders concentrate during the day</div>
+      <div class="heat" id="heat"></div>
+      <div style="display:flex;justify-content:flex-end;gap:6px;align-items:center;margin-top:12px;color:#8B93A7;font-size:11px">
+        Lower
+        <span class="cell" style="width:16px;height:12px;background:#152033"></span>
+        <span class="cell" style="width:16px;height:12px;background:#164e63"></span>
+        <span class="cell" style="width:16px;height:12px;background:#0e7490"></span>
+        <span class="cell" style="width:16px;height:12px;background:#22D3EE"></span>
+        Higher
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Synthetic demonstration data · not client performance</span><span>Restyled with Power BI Design KB · Dark Mode</span></div>
+</section>
+
+<!-- 4. Helio -->
+<section class="plate" data-plate="helio-overview">
+  <div class="top">
+    <div class="brand">
+      <div>
+        <div class="title">Helio Strap · daily brief</div>
+        <div class="sub">Personal wearable lakehouse · synthetic sample day</div>
+      </div>
+    </div>
+    <div class="pills"><span class="pill on">Sample day</span><span class="pill">Asia/Bangkok</span></div>
+  </div>
+  <div class="body">
+    <div class="kpis n4">
+      <div class="card"><div class="kpi-label">Steps</div><div class="kpi-value">8,400</div><div class="kpi-delta muted">Goal band 8,000–10,000</div></div>
+      <div class="card"><div class="kpi-label">Sleep</div><div class="kpi-value">7h 20m</div><div class="kpi-delta good">Deep 1h 45m · REM 1h 30m</div></div>
+      <div class="card"><div class="kpi-label">Resting heart rate</div><div class="kpi-value">58</div><div class="kpi-delta muted">bpm · synthetic</div></div>
+      <div class="card"><div class="kpi-label">Stress index</div><div class="kpi-value">32</div><div class="kpi-delta muted">Daytime average · 5-min slots</div></div>
+    </div>
+    <div class="row two">
+      <div class="card">
+        <div class="chart-title">Heart rate, per minute (sample)</div>
+        <svg class="line" viewBox="0 0 720 220" aria-hidden="true">
+          <line x1="0" y1="55" x2="720" y2="55" stroke="#252D45"/>
+          <line x1="0" y1="110" x2="720" y2="110" stroke="#252D45"/>
+          <line x1="0" y1="165" x2="720" y2="165" stroke="#252D45"/>
+          <path d="M0,130 C30,128 60,126 90,124 C120,90 150,70 180,100 C210,140 240,150 270,120 C300,80 330,70 360,90 C390,130 420,100 450,85 C480,70 510,110 540,100 C570,90 600,95 630,92 C660,90 690,88 720,90" fill="none" stroke="#F87171" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="card">
+        <div class="chart-title">Pipeline</div>
+        <table>
+          <tbody>
+            <tr><td>Ingest</td><td class="num muted">Scheduled strap export</td></tr>
+            <tr><td>Lake</td><td class="num accent">DuckDB medallion</td></tr>
+            <tr><td>Serve</td><td class="num muted">Supabase read models</td></tr>
+            <tr><td>Brief</td><td class="num muted">Daily summary, alerts</td></tr>
+          </tbody>
+        </table>
+        <p class="muted" style="margin-top:16px;font-size:12px;line-height:1.5">Figures on this plate are invented for layout only. They are not personal measurements.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Synthetic sample — not personal health data</span><span>Architecture illustration only</span></div>
+</section>
+
+<!-- 5. Finance flow -->
+<section class="plate" data-plate="finance-flow">
+  <div class="top">
+    <div class="brand">
+      <div>
+        <div class="title">Personal finance pipeline</div>
+        <div class="sub">Architecture · no account balances or transactions shown</div>
+      </div>
+    </div>
+    <div class="pills"><span class="pill on">Flow</span><span class="pill">No amounts</span></div>
+  </div>
+  <div class="body">
+    <p class="muted" style="font-size:14px;line-height:1.5;max-width:70ch">A repeatable path from a statement file to a reviewable record. Values never appear on this plate.</p>
+    <div class="flow">
+      <div class="flow-step"><div class="n">01 INGEST</div><h3>Statement input</h3><p>PDF e-statements arrive from a mailbox. The file is stored as a source document, not as the system of record.</p></div>
+      <div class="flow-step"><div class="n">02 VALIDATE</div><h3>Parse &amp; check</h3><p>Dates and line items are normalized. Pass / warning / reject tiers stop bad loads before they reach the store.</p></div>
+      <div class="flow-step"><div class="n">03 STORE</div><h3>Idempotent load</h3><p>A structured database is the source of truth. Retries do not create duplicate records. Audit rows keep the run history.</p></div>
+      <div class="flow-step"><div class="n">04 REVIEW</div><h3>Review surface</h3><p>A personal review layer reads downstream from the store. Spreadsheets are output, not the ledger.</p></div>
+    </div>
+    <div class="card" style="margin-top:4px">
+      <div class="chart-title">Boundaries on this page</div>
+      <p class="muted" style="font-size:13px;line-height:1.55">No balances, no transaction lists, no personal identifiers. Parser scope is one bank’s e-statement layout. This is an architecture demonstration, not a live account view.</p>
+    </div>
+  </div>
+  <div class="foot"><span>No financial records displayed</span><span>Architecture illustration</span></div>
+</section>
+
+<!-- 6. AMATIS -->
+<section class="plate" data-plate="amatis-replay">
+  <div class="top">
+    <div class="brand">
+      <div>
+        <div class="title">AMATIS · deterministic replay</div>
+        <div class="sub">Demo fixture · not live trading</div>
+      </div>
+    </div>
+    <div class="pills"><span class="status"><span class="dot"></span> NO LIVE EXECUTION</span><span class="pill on">Replay</span></div>
+  </div>
+  <div class="body">
+    <div class="kpis n4">
+      <div class="card"><div class="kpi-label">Environment</div><div class="kpi-value" style="font-size:22px">Replay</div><div class="kpi-delta muted">Historical fixture only</div></div>
+      <div class="card"><div class="kpi-label">Decision</div><div class="kpi-value" style="font-size:22px">NO_TRADE</div><div class="kpi-delta warn">CASH is a valid result</div></div>
+      <div class="card"><div class="kpi-label">Edge status</div><div class="kpi-value" style="font-size:22px">None found</div><div class="kpi-delta muted">Honest research outcome</div></div>
+      <div class="card"><div class="kpi-label">Integrity</div><div class="kpi-value" style="font-size:22px">PIT ok</div><div class="kpi-delta good">available_at &lt;= decision_at</div></div>
+    </div>
+    <div class="row two">
+      <div class="card">
+        <div class="chart-title">Universe snapshot (synthetic symbols)</div>
+        <table>
+          <thead><tr><th>Candidate</th><th>Class</th><th class="num">Decision</th></tr></thead>
+          <tbody>
+            <tr><td>FX-ALPHA</td><td class="muted">FX pair</td><td class="num">WAIT</td></tr>
+            <tr><td>EQ-BETA</td><td class="muted">Equity index</td><td class="num">NO_TRADE</td></tr>
+            <tr><td>CO-GAMMA</td><td class="muted">Commodity</td><td class="num">CASH</td></tr>
+            <tr><td>CR-DELTA</td><td class="muted">Crypto</td><td class="num">UNKNOWN</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="chart-title">Pipeline (abridged)</div>
+        <p class="muted" style="font-size:13px;line-height:1.6">Point-in-time market observations → registered research checks → opportunity ranking after costs and risk → portfolio decision → environment permission. Risk fails closed. This plate uses invented labels and a fixture, not market evidence.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Demo replay fixture · not a trading signal</span><span>No live account · no broker credentials</span></div>
+</section>
+
+<!-- 7. Design KB -->
+<section class="plate" data-plate="design-kb-gallery">
+  <div class="top">
+    <div class="brand">
+      <div>
+        <div class="title">Power BI Design KB</div>
+        <div class="sub">Theme system for more distinctive report pages</div>
+      </div>
+    </div>
+    <div class="pills"><span class="pill on">Style library</span><span class="pill">Pending publication</span></div>
+  </div>
+  <div class="body">
+    <div class="themes">
+      <div class="swatch" style="background:#0B1020;border-color:#22D3EE44"><b>Dark Mode</b><span>Cyan on ink · instrument</span></div>
+      <div class="swatch" style="background:#F7F4EE;color:#1A1714"><b style="color:#1A1714">Minimal White</b><span style="color:#6B645C">Quiet editorial</span></div>
+      <div class="swatch" style="background:#0F1A14;border-color:#34D39944"><b>Finance Green</b><span>CFO overview</span></div>
+      <div class="swatch" style="background:#16101C;border-color:#FBBF2444"><b>Dark Gold Exec</b><span>One-page briefing</span></div>
+    </div>
+    <div class="row two" style="flex:1">
+      <div class="card">
+        <div class="chart-title">What the KB holds</div>
+        <p class="muted" style="font-size:14px;line-height:1.55">Design principles, chart-to-data guidance, page patterns, a theme JSON library, and prompts for restyling report pages. Built so AI and human designers share the same visual language.</p>
+      </div>
+      <div class="card">
+        <div class="chart-title">Publication status</div>
+        <p class="muted" style="font-size:14px;line-height:1.55">This case is prepared in the portfolio repository but is not listed in navigation until publication is approved. Sample plates use invented figures only.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Sanitized preview · no client work</span><span>Pending approval to publish</span></div>
+</section>
+
+<script>
+  // Hourly heatmap: 7 days x 24 hours, peak late evening — synthetic
+  const heat = document.getElementById('heat');
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const hours = [...Array(24).keys()];
+  const head = document.createElement('div');
+  heat.appendChild(document.createElement('div'));
+  hours.forEach(h => {
+    const el = document.createElement('div');
+    el.className = 'h';
+    el.textContent = h % 3 === 0 ? String(h).padStart(2,'0') : '';
+    heat.appendChild(el);
+  });
+  days.forEach((d, di) => {
+    const lab = document.createElement('div');
+    lab.className = 'd';
+    lab.textContent = d;
+    heat.appendChild(lab);
+    hours.forEach(h => {
+      const weekend = di >= 5;
+      const peak = (h >= 19 && h <= 22) || (h >= 11 && h <= 13);
+      let v = 0.12 + (peak ? 0.55 : 0.08) + (weekend && peak ? 0.15 : 0) + ((di + h) % 5) * 0.04;
+      v = Math.min(1, v);
+      const el = document.createElement('div');
+      el.className = 'cell';
+      const a = 0.12 + v * 0.88;
+      el.style.background = `rgba(34, 211, 238, ${a.toFixed(2)})`;
+      heat.appendChild(el);
+    });
+  });
+</script>
+</body>
+</html>

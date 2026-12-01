@@ -1,4 +1,4 @@
-export type ArchiveStatus = "UTILITY" | "EXPERIMENTAL" | "UNAVAILABLE";
+export type ArchiveStatus = "UTILITY" | "EXPERIMENTAL";
 
 export interface ArchiveRecord {
   name: string;
@@ -11,15 +11,6 @@ export interface ArchiveRecord {
 }
 
 export const archiveRecords: ArchiveRecord[] = [
-  {
-    name: "kbank-finance-pipeline",
-    sourceUnavailable: true,
-    status: "UNAVAILABLE",
-    summary: "Previously listed finance-parser project; its public source is currently unavailable.",
-    limitation:
-      "Current implementation and maintenance status could not be verified from a public repository.",
-    repository: "https://github.com/adulsaa-q/kbank-finance-pipeline",
-  },
   {
     name: "housemark",
     status: "UTILITY",
@@ -34,5 +25,27 @@ export const archiveRecords: ArchiveRecord[] = [
     summary: "Python pipeline combining Trends/RSS collection, signal detection and an HTML intelligence report.",
     limitation: "Experimental monitoring workflow; threshold-based signals and AI commentary are not validated forecasts or investment advice.",
     repository: "https://github.com/adulsaa-q/AIE-Pulse-Meridian",
+  },
+  {
+    name: "claude-bi-flow",
+    status: "UTILITY",
+    summary: "A one-shot Claude Code setup for BI work: Power BI and data skills, team rules, and a project scaffold with hooks that keep secrets out of commits.",
+    limitation: "A local installer and skill pack, not a hosted service or a claim of team-wide adoption.",
+    repository: "https://github.com/adulsaa-q/claude-bi-flow",
+  },
+  {
+    name: "Aether PEQ",
+    status: "UTILITY",
+    summary: "A studio parametric EQ, constant-power crossfeed, and loudness tools for YouTube Music, built as a Chrome extension with measured acoustic constraints.",
+    limitation: "A personal audio instrument, not a data or BI system, and not a claim about commercial headphone performance.",
+    repository: "https://github.com/adulsaa-q/aether-peq",
+  },
+  {
+    name: "Lumen Analytics Studio",
+    status: "EXPERIMENTAL",
+    summary: "A personal twin-glass BI and executive analytics studio, shown only as a synthetic-data demo. It is not connected to any organisation.",
+    limitation: "Source is private. The public description is architectural only; no live measures, company models, or real organisational data are shown.",
+    repository: "",
+    sourceUnavailable: true,
   },
 ];

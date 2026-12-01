@@ -21,6 +21,7 @@ const PLATE_LABELS: Record<string, string[]> = {
     "01 · Overview KPIs",
     "02 · Daily & Mix",
     "03 · Hourly Heatmap",
+    "04 · Original artifact",
   ],
   "shopee-thailand-analytics": [
     "01 · Sales Trends",
@@ -169,7 +170,7 @@ export function ArtifactCarousel({
               type="button"
               className="artifact-carousel__zoom-btn"
               onClick={(e) => openDialog(e.currentTarget)}
-              aria-label={`Enlarge plate: ${activeArtifact.alt}`}
+              aria-label={`Zoom. Enlarge plate: ${activeArtifact.alt}`}
             >
               <span aria-hidden="true">⤢</span> Zoom
             </button>

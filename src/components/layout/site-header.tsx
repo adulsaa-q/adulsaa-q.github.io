@@ -3,7 +3,6 @@ import Link from "next/link";
 import { DesktopNavigation } from "@/components/navigation/desktop-navigation";
 import { MobileNavigation } from "@/components/navigation/mobile-navigation";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-
 export function SiteHeader() {
   return (
     <>
@@ -12,7 +11,7 @@ export function SiteHeader() {
       </a>
       <header className="site-header">
         <div className="site-header__inner">
-          <Link className="wordmark" href="/" aria-label="Q, home">
+          <Link className="wordmark" href="/" aria-label="Adul Sa-a / Q, home">
             <svg
               aria-hidden="true"
               className="brand-mark"
@@ -52,6 +51,12 @@ export function SiteHeader() {
 
           <div className="site-header__actions">
             <DesktopNavigation />
+            <span
+              className="availability-dot"
+              role="img"
+              aria-label="Available for selected work"
+              title="Available for selected work"
+            />
             <ThemeToggle />
             <MobileNavigation />
           </div>

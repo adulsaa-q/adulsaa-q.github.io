@@ -37,14 +37,18 @@ describe("structured data", () => {
     expect(schema.inLanguage).toEqual(["th-TH", "en"]);
   });
 
-  it("maps every project to a CreativeWork pointing at its public repository", () => {
+  it("maps every project to a CreativeWork, linking a public repository only when one exists", () => {
     projects.forEach((project) => {
       const schema = creativeWorkSchema(project);
 
       expect(schema["@type"]).toBe("CreativeWork");
       expect(schema.name).toBe(project.name);
       expect(schema.description).toBe(project.summary);
-      expect(schema.isBasedOn).toBe(project.repository);
+      if (project.repository) {
+        expect(schema.isBasedOn).toBe(project.repository);
+      } else {
+        expect(schema.isBasedOn).toBeUndefined();
+      }
       expect(schema.url).toBe(`https://adulsaa-q.pages.dev/work/${project.slug}/`);
       assertNoFabricatedTrustSignals(schema);
     });
