@@ -2,8 +2,10 @@ import "./fonts.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import { SiteAurora } from "@/components/layout/site-aurora";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { JsonLd } from "@/components/seo/json-ld";
 import { socialImage } from "@/lib/metadata";
 import { canonicalUrl } from "@/lib/site-url";
@@ -53,16 +55,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){var t=null;try{t=localStorage.getItem('q-theme')}catch(_){}document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';})();",
-          }}
-        />
-      </head>
+    <html lang="en">
       <body>
+        <SiteAurora />
         {/* Forward the legacy github.io host to the canonical Cloudflare origin. */}
         <script
           dangerouslySetInnerHTML={{
@@ -74,6 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        <RevealOnScroll />
       </body>
     </html>
   );

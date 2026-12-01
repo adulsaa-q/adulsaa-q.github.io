@@ -13,14 +13,14 @@ describe("global design system", () => {
     expect(css).toContain("--text-primary: oklch(");
     expect(css).toContain("--signal-primary: oklch(");
     expect(css).toContain("--signal-information: oklch(");
-    expect(css).toContain(':root[data-theme="light"]');
     expect(css).toContain("color-scheme: dark");
     expect(css).toContain("--content-max: 82rem");
     expect(css).toContain("--motion-ease: cubic-bezier(0.16, 1, 0.3, 1)");
   });
 
-  it("uses the specified bilingual IBM Plex typography rather than a generic system fallback", () => {
-    expect(css).toContain('--font-sans: "IBM Plex Sans Thai", "IBM Plex Sans", sans-serif');
+  it("pairs a serif display face with a bilingual sans and mono stack", () => {
+    expect(css).toContain('--font-sans: "Outfit", "IBM Plex Sans Thai", "IBM Plex Sans", sans-serif');
+    expect(css).toContain('--font-serif: "Cormorant Garamond", "IBM Plex Sans Thai", serif');
     expect(css).toContain('--font-mono: "IBM Plex Mono", monospace');
     expect(css).not.toContain('--font-sans: Arial');
   });
@@ -31,7 +31,7 @@ describe("global design system", () => {
   });
 
   it("keeps desktop navigation links visually separated", () => {
-    expect(css).toMatch(/\.desktop-navigation\s*\{[\s\S]*?display:\s*flex[\s\S]*?gap:\s*1\.25rem/);
+    expect(css).toMatch(/\.desktop-navigation\s*\{[\s\S]*?display:\s*flex[\s\S]*?gap:\s*2rem/);
   });
 
   it("keeps the desktop hero breathable rather than viewport-filling", () => {
@@ -39,13 +39,13 @@ describe("global design system", () => {
     const heroClamp = homeCss.match(/\.hero h1\s*\{[\s\S]*?font-size:\s*clamp\(([^)]+)\)/);
     expect(heroClamp).not.toBeNull();
     const max = heroClamp![1].split(",").at(-1)!.trim();
-    expect(parseFloat(max)).toBeLessThanOrEqual(5);
+    expect(parseFloat(max)).toBeLessThanOrEqual(7);
     expect(max.endsWith("rem")).toBe(true);
   });
 
   it("does not paint every navigation item with a primary-color underline", () => {
     expect(css).toMatch(/\.desktop-navigation a\s*\{[\s\S]*?border-bottom:\s*1px solid transparent/);
-    expect(css).toMatch(/\.desktop-navigation a:hover\s*\{[\s\S]*?border-bottom-color:\s*var\(--text-primary\)/);
+    expect(css).toMatch(/\.desktop-navigation a:hover\s*\{[\s\S]*?border-bottom-color:\s*var\(--(?:text-primary|signal-primary)\)/);
   });
 
   it("keeps the mobile menu trigger large enough for touch", () => {

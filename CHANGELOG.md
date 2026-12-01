@@ -10,11 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased] - 2026-12-01
 
 ### Changed
-- Default theme is now a dark "data instrument" register (cyan on ink), with an explicit light-theme toggle kept.
-- Homepage hero is tighter. Work index is led by project thumbnails.
-- E-commerce reporting plates were restyled with the Power BI Design KB dark theme. Original committed artifacts remain as evidence.
+- Visual system is now Lumen Quiet: near-black ground, aurora glow, gold italic serif, and sparse work rows. The light-theme toggle is removed; this look is dark-only.
+- Homepage hero is typographic rather than a dashboard plate. Work is presented as cinematic rows with atmospheric panes.
+- E-commerce reporting plates were restyled as demonstration artifacts. Original committed artifacts remain as evidence.
 - Personal finance case study now describes the current pipeline architecture and replaces the Lab "unavailable" listing. No amounts are shown.
-- Dependency patches: Next.js 16.4.6, React 19.3.1, eslint-config-next 16.4.6, sharp 0.35.6.
+- Dependency patches: Next.js 16.4.6, React 19.3.1, eslint-config-next 16.4.6, sharp 0.35.6. Display type uses Cormorant Garamond and Outfit, with IBM Plex Sans Thai kept for Thai copy.
 
 ### Added
 - Case studies for the Helio Strap lakehouse (synthetic metrics only) and AMATIS (demo replay only).
@@ -22,7 +22,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Accessible names for the wordmark, footer mark, and Zoom controls now include the visible label text.
-- Light-theme signal tokens now meet WCAG AA contrast on badges, evidence chips, and captions.
 
 ## [2.0.0] - 2026-09-06
 

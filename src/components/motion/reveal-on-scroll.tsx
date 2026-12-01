@@ -13,6 +13,9 @@ const SELECTOR = [
   ".capability-record dl > div",
   ".archive-row",
   ".contact-route",
+  ".lumen-row",
+  ".work-card",
+  ".home-service",
 ].join(",");
 
 /**

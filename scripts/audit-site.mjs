@@ -42,7 +42,7 @@ page.on("response", response => {
 try {
   // Bind origin so localStorage is available before the first audited route.
   await page.goto(new URL("/", base).href, { waitUntil: "domcontentloaded" });
-  for (const theme of ["light", "dark"]) {
+  for (const theme of ["dark"]) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
     await page.evaluate((themeName) => {
       try { localStorage.setItem("q-theme", themeName); } catch {}
