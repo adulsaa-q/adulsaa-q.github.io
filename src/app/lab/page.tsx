@@ -26,6 +26,26 @@ export default function LabPage() {
         </p>
       </header>
 
+
+      <article className="notes-card chrome-glass signal-desk-feature">
+        <p className="notes-card__meta">
+          <span>Interactive demo</span>
+          <span aria-hidden="true">·</span>
+          <span>Synthetic data</span>
+        </p>
+        <h2>
+          <Link href="/lab/signal-desk">Signal Desk</Link>
+        </h2>
+        <p>
+          A merchandising pulse desk you can filter by region and category.
+          KPI cards, an eight-week revenue chart, and a breakdown table — all
+          invented demonstration data, not a client account.
+        </p>
+        <Link className="text-link" href="/lab/signal-desk">
+          Open the desk
+        </Link>
+      </article>
+
       <section className="archive-list" aria-label="Experimental systems and tools">
         {archiveRecords.map((record) => (
           <article className="archive-row" key={record.name} data-status={record.status}>

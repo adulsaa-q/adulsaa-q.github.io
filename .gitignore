@@ -56,3 +56,10 @@ cf.*
 
 # local audit / redesign captures — never publish
 /shots/
+
+# local review drafts — never publish
+/drafts/
+
+# local browser QA output
+/qa-results/
+/qa-results-*/

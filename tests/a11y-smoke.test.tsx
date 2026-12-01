@@ -7,6 +7,8 @@ import ArchivePage from "@/app/archive/page";
 import ContactPage from "@/app/contact/page";
 import Home from "@/app/page";
 import LabPage from "@/app/lab/page";
+import SignalDeskPage from "@/app/lab/signal-desk/page";
+import NotesPage from "@/app/notes/page";
 import MethodPage from "@/app/method/page";
 import NotFound from "@/app/not-found";
 import ServicesPage from "@/app/services/page";
@@ -23,6 +25,8 @@ const staticPages: [string, ReactElement][] = [
   ["work", <WorkPage key="w" />],
   ["method", <MethodPage key="m" />],
   ["lab", <LabPage key="l" />],
+  ["signal-desk", <SignalDeskPage key="sd" />],
+  ["notes", <NotesPage key="n" />],
   ["services", <ServicesPage key="s" />],
   ["archive", <ArchivePage key="a" />],
   ["about", <AboutPage key="ab" />],
