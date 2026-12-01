@@ -4074,12 +4074,15 @@ h3,
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  min-width: 0;
 }
 
 .signal-desk__field {
   display: grid;
   gap: 0.35rem;
-  min-width: 12rem;
+  flex: 1 1 12rem;
+  min-width: min(12rem, 100%);
+  max-width: 100%;
 }
 
 .signal-desk__field label {
@@ -4112,6 +4115,7 @@ h3,
   margin: 0;
   color: var(--text-secondary);
   font-size: 0.95rem;
+  overflow-wrap: anywhere;
 }
 
 .signal-desk__kpis {
@@ -4150,6 +4154,8 @@ h3,
 
 .signal-desk__chart,
 .signal-desk__table-wrap {
+  min-width: 0;
+  max-width: 100%;
   padding: 1.15rem 1.2rem 1.2rem;
   border: 1px solid var(--line-primary);
   border-radius: 1.25rem;
