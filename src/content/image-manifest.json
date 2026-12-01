@@ -13,6 +13,20 @@
       }
     ]
   },
+  "/images/amatis/replay.png": {
+    "width": 2560,
+    "height": 1440,
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/amatis/replay-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/optimized/amatis/replay-1280.webp"
+      }
+    ]
+  },
   "/images/ecommerce/data-model-overview-1.png": {
     "width": 1920,
     "height": 1095,
@@ -52,6 +66,90 @@
       {
         "width": 1280,
         "src": "/images/optimized/ecommerce/data-model-overview-5-1280.webp"
+      }
+    ]
+  },
+  "/images/ecommerce-restyled/daily-mix.png": {
+    "width": 2560,
+    "height": 1440,
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/ecommerce-restyled/daily-mix-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/optimized/ecommerce-restyled/daily-mix-1280.webp"
+      }
+    ]
+  },
+  "/images/ecommerce-restyled/heatmap.png": {
+    "width": 2560,
+    "height": 1440,
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/ecommerce-restyled/heatmap-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/optimized/ecommerce-restyled/heatmap-1280.webp"
+      }
+    ]
+  },
+  "/images/ecommerce-restyled/overview.png": {
+    "width": 2560,
+    "height": 1440,
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/ecommerce-restyled/overview-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/optimized/ecommerce-restyled/overview-1280.webp"
+      }
+    ]
+  },
+  "/images/finance/flow.png": {
+    "width": 2560,
+    "height": 1440,
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/finance/flow-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/optimized/finance/flow-1280.webp"
+      }
+    ]
+  },
+  "/images/helio-strap/overview.png": {
+    "width": 2560,
+    "height": 1440,
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/helio-strap/overview-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/optimized/helio-strap/overview-1280.webp"
+      }
+    ]
+  },
+  "/images/power-bi-design-kb/gallery.png": {
+    "width": 2560,
+    "height": 1440,
+    "variants": [
+      {
+        "width": 640,
+        "src": "/images/optimized/power-bi-design-kb/gallery-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/images/optimized/power-bi-design-kb/gallery-1280.webp"
       }
     ]
   },

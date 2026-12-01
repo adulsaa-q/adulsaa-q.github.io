@@ -15,12 +15,11 @@ try {
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(base, { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Switch to light theme" }).waitFor();
-  await page.emulateMedia({ colorScheme: "light" });
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
   await page.getByRole("button", { name: "Switch to dark theme" }).waitFor();
-  await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await page.reload({ waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "Switch to light theme" }).waitFor();
-  checks.push("System theme, system changes, explicit preference persists on refresh");
+  await page.getByRole("button", { name: "Switch to dark theme" }).waitFor();
+  checks.push("Dark default, explicit light preference persists on refresh");
   await page.getByRole("button", { name: "Open menu" }).tap();
   assert(await page.locator("main").evaluate(element => element.inert));
   await page.keyboard.press("Shift+Tab");
@@ -41,7 +40,7 @@ try {
   await page.keyboard.press("Escape");
   assert(await page.locator(".artifact-carousel__zoom-btn").first().evaluate(element => document.activeElement === element));
   checks.push("Carousel keyboard selection and modal focus restoration");
-  await page.getByRole("link", { name: "Read case study" }).first().click();
+  await page.locator('a[href="/work/ecommerce-sales-pipeline/"]').filter({ hasText: "Read case study" }).click();
   await page.waitForURL("**/work/ecommerce-sales-pipeline/");
   await page.goBack();
   await page.waitForURL(new URL("/", base).href);

@@ -12,7 +12,7 @@ export function SiteHeader() {
       </a>
       <header className="site-header">
         <div className="site-header__inner">
-          <Link className="wordmark" href="/" aria-label="Q, home">
+          <Link className="wordmark" href="/" aria-label="Adul Sa-a / Q, home">
             <svg
               aria-hidden="true"
               className="brand-mark"

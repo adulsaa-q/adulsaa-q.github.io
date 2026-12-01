@@ -13,8 +13,8 @@ describe("global design system", () => {
     expect(css).toContain("--text-primary: oklch(");
     expect(css).toContain("--signal-primary: oklch(");
     expect(css).toContain("--signal-information: oklch(");
-    expect(css).toContain(':root[data-theme="dark"]');
-    expect(css).toContain("@media (prefers-color-scheme: dark)");
+    expect(css).toContain(':root[data-theme="light"]');
+    expect(css).toContain("color-scheme: dark");
     expect(css).toContain("--content-max: 82rem");
     expect(css).toContain("--motion-ease: cubic-bezier(0.16, 1, 0.3, 1)");
   });

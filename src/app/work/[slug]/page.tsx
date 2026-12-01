@@ -135,14 +135,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="project-hero__aside">
           <span className="scope-label">{project.status}</span>
           <p lang={textLang(project.displayTitle)}>{project.displayTitle}</p>
-          <a
-            className="text-link"
-            href={project.repository}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Source repository
-          </a>
+          {project.repository ? (
+            <a
+              className="text-link"
+              href={project.repository}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source repository
+            </a>
+          ) : (
+            <p>Source is private. This page describes architecture and demonstration artifacts only.</p>
+          )}
         </div>
       </header>
 
@@ -218,16 +222,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
         ) : (
           <p>
-            The artifact above is the committed evidence for this project. More
-            screenshots and files are in the{" "}
-            <a
-              href={project.repository}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              public repository
-            </a>
-            .
+            {project.repository ? (
+              <>
+                The artifact above is the committed evidence for this project. More
+                screenshots and files are in the{" "}
+                <a
+                  href={project.repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  public repository
+                </a>
+                .
+              </>
+            ) : (
+              <>
+                The artifact above is a demonstration plate for this project. The
+                implementation source is private and is not linked from this page.
+              </>
+            )}
           </p>
         )}
       </DetailSection>

@@ -16,12 +16,12 @@ export default function WorkPage() {
     <main id="main-content" tabIndex={-1} className="page-shell">
       <header className="page-intro">
         <div>
-          <p className="eyebrow">Selected projects / Public source</p>
+          <p className="eyebrow">Selected projects</p>
           <h1>Work</h1>
         </div>
         <p className="page-intro__note">
-          Reporting, data pipelines, internal tools and AI workflows. Explore what
-          I built, the decisions behind it, and the public source on GitHub.
+          Reporting, data pipelines, internal tools and AI workflows. Each case
+          includes artifacts and clear limits. Public source is linked when one exists.
         </p>
       </header>
 
@@ -38,6 +38,20 @@ export default function WorkPage() {
                 </span>
                 <span className="work-card__kind">{project.kind}</span>
               </div>
+
+              {project.artifacts.find((artifact) => artifact.src)?.src ? (
+                <Link href={`/work/${project.slug}`} className="work-card__thumb" aria-label={`View ${project.name}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={project.artifacts.find((artifact) => artifact.src)!.src}
+                    alt=""
+                    width={320}
+                    height={180}
+                  />
+                </Link>
+              ) : (
+                <div className="work-card__thumb-fallback" aria-hidden="true" />
+              )}
 
               <div className="work-card__main">
                 <div className="work-card__header">
@@ -76,14 +90,18 @@ export default function WorkPage() {
                 >
                   <span aria-hidden="true">↗</span>
                 </Link>
-                <a
-                  className="source-link"
-                  href={project.repository}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub source
-                </a>
+                {project.repository ? (
+                  <a
+                    className="source-link"
+                    href={project.repository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub source
+                  </a>
+                ) : (
+                  <span className="source-unavailable">Source is private</span>
+                )}
               </div>
             </article>
           );

@@ -23,7 +23,7 @@ describe("project index", () => {
     );
 
     Element.prototype.scrollIntoView = scrollIntoView;
-    await userEvent.setup().click(screen.getByRole("button", { name: /shopee thailand analytics/i }));
+    await userEvent.setup().click(screen.getByRole("button", { name: new RegExp(projects[1].name, "i") }));
 
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "auto", block: "center" });
   });

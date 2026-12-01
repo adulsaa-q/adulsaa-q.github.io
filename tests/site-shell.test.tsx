@@ -63,10 +63,10 @@ describe("site header", () => {
     const user = userEvent.setup();
     render(<SiteHeader />);
 
-    const toggle = screen.getByRole("button", { name: "Switch to dark theme" });
+    const toggle = screen.getByRole("button", { name: "Switch to light theme" });
     await user.click(toggle);
 
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(screen.getByRole("button", { name: "Switch to light theme" })).toBeTruthy();
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(screen.getByRole("button", { name: "Switch to dark theme" })).toBeTruthy();
   });
 });

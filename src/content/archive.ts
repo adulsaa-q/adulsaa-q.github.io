@@ -1,4 +1,4 @@
-export type ArchiveStatus = "UTILITY" | "EXPERIMENTAL" | "UNAVAILABLE";
+export type ArchiveStatus = "UTILITY" | "EXPERIMENTAL";
 
 export interface ArchiveRecord {
   name: string;
@@ -11,15 +11,6 @@ export interface ArchiveRecord {
 }
 
 export const archiveRecords: ArchiveRecord[] = [
-  {
-    name: "kbank-finance-pipeline",
-    sourceUnavailable: true,
-    status: "UNAVAILABLE",
-    summary: "Previously listed finance-parser project; its public source is currently unavailable.",
-    limitation:
-      "Current implementation and maintenance status could not be verified from a public repository.",
-    repository: "https://github.com/adulsaa-q/kbank-finance-pipeline",
-  },
   {
     name: "housemark",
     status: "UTILITY",

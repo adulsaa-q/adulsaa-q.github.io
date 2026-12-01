@@ -64,5 +64,6 @@ export interface Project {
   limitations: string[];
   artifacts: Artifact[];
   services: string[];
-  repository: string;
+  /** Public source, when one exists. Omitted for private implementations. */
+  repository?: string;
 }

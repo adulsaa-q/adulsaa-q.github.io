@@ -7,7 +7,22 @@ import { projects } from "@/content/projects";
 import { textLang } from "@/lib/i18n";
 import styles from "./home.module.css";
 
-const selected = projects.filter(project => ["ecommerce-sales-pipeline", "ai-brand-tracker"].includes(project.slug));
+const selectedSlugs = ["helio-strap", "ecommerce-sales-pipeline", "finance-etl-pipeline"] as const;
+const selected = selectedSlugs.map((slug) => {
+  const project = projects.find((item) => item.slug === slug);
+  if (!project) throw new Error(`Missing selected project: ${slug}`);
+  return project;
+});
+const hooks: Record<string, string> = {
+  "helio-strap": "A daily brief from a wearable lakehouse.",
+  "ecommerce-sales-pipeline": "One view across sales channels.",
+  "finance-etl-pipeline": "A statement pipeline that keeps amounts off the page.",
+};
+const heroProject = (() => {
+  const project = projects.find((item) => item.slug === "ecommerce-sales-pipeline");
+  if (!project) throw new Error("Missing ecommerce hero project");
+  return project;
+})();
 const services = [
   { title: "Reporting people can use", text: "Bring scattered exports into a Power BI model with consistent measures and clear reporting views.", tools: "Power BI · Power Query · DAX" },
   { title: "A stronger data foundation", text: "Connect tables, define the grain, and make SQL analysis traceable to the question it answers.", tools: "SQL · PostgreSQL · Data modeling" },
@@ -15,7 +30,7 @@ const services = [
 ];
 
 export default function Home() {
-  const lead = selected[0].artifacts[1];
+  const lead = heroProject.artifacts[0];
   return (
     <main id="main-content" tabIndex={-1} className={`page-shell ${styles.home}`}>
       <section className={styles.hero} aria-labelledby="home-title">
@@ -32,11 +47,11 @@ export default function Home() {
           <p className={styles.location}>Based in Bangkok · UTC+7</p>
         </div>
         <figure className={styles.feature}>
-          <div className={styles.figureHeading}><span>Selected work / 01</span><span>Power BI</span></div>
+          <div className={styles.figureHeading}><span>Selected work / 01</span><span>Restyled plate</span></div>
           {lead.src && <ZoomableImage src={lead.src} alt={lead.alt} width={1920} height={1095} eager />}
           <figcaption>
             <Link href="/work/ecommerce-sales-pipeline">From marketplace exports to one reporting model <span aria-hidden="true">↗</span></Link>
-            <p>Actual project artifact · Synthetic/anonymized demonstration data</p>
+            <p>Restyled demonstration plate · synthetic figures, not client performance</p>
           </figcaption>
           <ol className={styles.flow} aria-label="Project workflow">
             <li><span>01</span> Source exports</li><li><span>02</span> Shared model</li><li><span>03</span> Reporting</li>
@@ -48,21 +63,25 @@ export default function Home() {
         <div className={styles.sectionHeading}>
           <p className={styles.eyebrow}>01 / Selected work</p>
           <h2 id="selected-work">The work, and the thinking behind it.</h2>
-          <p>Two case studies with working artifacts, source code, and clear limits on what they demonstrate.</p>
+          <p>Selected systems with working artifacts and clear limits on what they demonstrate.</p>
         </div>
         {selected.map((project, index) => (
           <article id={`project-${project.slug}`} data-project-entry={project.slug} data-presentation={index === 0 ? "dashboard-plate" : "analytics-application"} className={styles.project} key={project.slug}>
             <div className={styles.projectCopy}>
               <p className={styles.eyebrow}>0{index + 1} / {project.kind}</p>
-              <h3>{index === 0 ? "One view across sales channels." : "Know what your visibility metrics actually measure."}</h3>
+              <h3>{hooks[project.slug]}</h3>
               <p className={styles.projectName}>{project.name}</p>
               <p lang={textLang(project.displayTitle)}>{project.displayTitle}</p>
               <p>{project.problem}</p>
               <div className={styles.result}><h4>What the system enables</h4><p>{project.impact}</p></div>
-              <span className="scope-label" data-scope-label={index === 0 ? "simulated" : "experimental"}>{index === 0 ? "Simulated / demonstration scope" : "Public implementation / experimental"}</span>
+              <span className="scope-label" data-scope-label={project.evidence.some((item) => item.class === "SIMULATED") ? "simulated" : project.status === "EXPERIMENTAL" ? "experimental" : "verified"}>{project.evidence.some((item) => item.class === "SIMULATED") ? "Simulated / demonstration scope" : project.status === "EXPERIMENTAL" ? "Experimental" : "Public implementation"}</span>
               <div className={styles.actions}>
                 <Link className="text-link" href={`/work/${project.slug}`}>Read case study</Link>
-                <a className="text-link text-link--muted" href={project.repository} target="_blank" rel="noopener noreferrer">GitHub source</a>
+                {project.repository ? (
+                  <a className="text-link text-link--muted" href={project.repository} target="_blank" rel="noopener noreferrer">GitHub source</a>
+                ) : (
+                  <span className="text-link text-link--muted">Source is private</span>
+                )}
               </div>
             </div>
             <ArtifactCarousel projectSlug={project.slug} projectName={project.name} artifacts={project.artifacts} />

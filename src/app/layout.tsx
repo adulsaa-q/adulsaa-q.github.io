@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){var t=null;try{t=localStorage.getItem('q-theme')}catch(_){}if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;})();",
+              "(function(){var t=null;try{t=localStorage.getItem('q-theme')}catch(_){}document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';})();",
           }}
         />
       </head>

@@ -5,19 +5,16 @@ import { useEffect, useState } from "react";
 type Theme = "light" | "dark";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    const media = window.matchMedia?.("(prefers-color-scheme: dark)");
     const sync = () => {
       const explicit = document.documentElement.dataset.theme;
-      setTheme(explicit === "dark" || (!explicit && media?.matches) ? "dark" : "light");
+      setTheme(explicit === "light" ? "light" : "dark");
     };
     const frame = window.requestAnimationFrame(sync);
-    media?.addEventListener("change", sync);
     return () => {
       window.cancelAnimationFrame(frame);
-      media?.removeEventListener("change", sync);
     };
   }, []);
 

@@ -40,11 +40,22 @@ page.on("response", response => {
   if (response.status() >= 400) failed.push({ url: response.url(), status: response.status() });
 });
 try {
+  // Bind origin so localStorage is available before the first audited route.
+  await page.goto(new URL("/", base).href, { waitUntil: "domcontentloaded" });
   for (const theme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+    await page.evaluate((themeName) => {
+      try { localStorage.setItem("q-theme", themeName); } catch {}
+      document.documentElement.dataset.theme = themeName;
+    }, theme);
     for (const route of routes) {
       await page.setViewportSize({ width: 1440, height: 900 });
       const response = await page.goto(new URL(route, base).href, { waitUntil: "networkidle" });
+      await page.evaluate((themeName) => {
+        try { localStorage.setItem("q-theme", themeName); } catch {}
+        document.documentElement.dataset.theme = themeName;
+        void document.documentElement.offsetHeight;
+      }, theme);
       await page.addScriptTag({ path: axePath });
       const violations = await page.evaluate(async () => {
         const result = await window.axe.run(document, {

@@ -11,9 +11,8 @@ describe("archive page", () => {
   it("renders the secondary source records with accurate availability", () => {
     const html = renderToStaticMarkup(<ArchivePage />);
 
-    expect(archiveRecords).toHaveLength(3);
+    expect(archiveRecords).toHaveLength(2);
     expect(archiveRecords.map(({ name }) => name)).toEqual([
-      "kbank-finance-pipeline",
       "housemark",
       "AIE-Pulse-Meridian",
     ]);
@@ -34,7 +33,7 @@ describe("archive page", () => {
     const html = renderToStaticMarkup(<ArchivePage />);
 
     expect(html.match(/data-status="EXPERIMENTAL"/g)).toHaveLength(1);
-    expect(html).toContain("could not be verified");
+    expect(html).not.toContain("kbank-finance-pipeline");
     expect(html).toContain("brand guidelines");
   });
 });

@@ -8,7 +8,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer__row">
-        <Link href="/" className="site-footer__mark" aria-label="Q, home">
+        <Link href="/" className="site-footer__mark" aria-label="Adul Sa-a / Q, home">
           Adul Sa-a / Q
         </Link>
 

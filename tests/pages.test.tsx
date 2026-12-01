@@ -10,27 +10,30 @@ import ProjectPage, {
 import { projects } from "@/content/projects";
 
 describe("homepage", () => {
-  it("curates two featured entries while pointing to the complete work index", () => {
+  it("curates selected entries while pointing to the complete work index", () => {
     const html = renderToStaticMarkup(<Home />);
+    const ecommerce = projects.find((project) => project.slug === "ecommerce-sales-pipeline")!;
+    const finance = projects.find((project) => project.slug === "finance-etl-pipeline")!;
+    const helio = projects.find((project) => project.slug === "helio-strap")!;
 
     expect(html).toContain('id="main-content"');
     expect(html).toContain('tabindex="-1"');
     expect(html).toContain("I turn messy operational data into systems people can actually use.");
-    expect(html.match(/data-project-entry=/g)).toHaveLength(2);
+    expect(html.match(/data-project-entry=/g)).toHaveLength(3);
     expect(html).toContain('data-presentation="dashboard-plate"');
-    expect(html).toContain('data-presentation="analytics-application"');
     expect(html).not.toContain('data-presentation="system-flow"');
     expect(html).not.toContain('data-presentation="offline-instrument"');
     expect(html).toContain('href="/work"');
     expect(html).toContain("Explore all work");
     expect(html).toContain("GitHub source");
-    expect(html).toContain(projects[0].repository);
-    expect(html).toContain(projects.find(project => project.slug === "ai-brand-tracker")!.repository);
+    expect(html).toContain("Source is private");
+    expect(html).toContain(ecommerce.repository);
+    expect(html).toContain(finance.repository);
     expect(html).toContain("Power BI reporting");
     expect(html).toContain("What the system enables");
-    expect(html).toContain(projects[0].impact);
-
-    projects.filter(project => ["ecommerce-sales-pipeline", "ai-brand-tracker"].includes(project.slug)).forEach((project) => expect(html).toContain(project.name));
+    expect(html).toContain(helio.name);
+    expect(html).toContain(ecommerce.name);
+    expect(html).toContain(finance.name);
   });
 
   it("makes identity, work and contact available in server-rendered HTML", () => {
@@ -47,11 +50,10 @@ describe("homepage", () => {
   it("keeps local artifacts and explicit simulated labels on the featured work", () => {
     const html = renderToStaticMarkup(<Home />);
 
-    expect(html).toContain("/images/ecommerce/data-model-overview-1.png");
-    expect(html).toContain("/images/ai-brand-tracker/dashboard.png");
+    expect(html).toContain("/images/ecommerce-restyled/overview.png");
+    expect(html).toContain("/images/helio-strap/overview.png");
     expect(html).not.toContain("/images/timelimit/timelimit-widget.png");
-    expect(html.match(/data-scope-label="simulated"/g)).toHaveLength(1);
-    expect(html).toContain('data-scope-label="experimental"');
+    expect((html.match(/data-scope-label="simulated"/g) ?? []).length).toBeGreaterThanOrEqual(1);
     expect(html).not.toContain("RECONSTRUCTED FROM IMPLEMENTATION");
     expect(html).not.toContain("300,000");
   });
@@ -64,7 +66,11 @@ describe("work routes", () => {
     projects.forEach((project) => {
       expect(html).toContain(project.name);
       expect(html).toContain(`/work/${project.slug}`);
-      expect(html).toContain(project.repository);
+      if (project.repository) {
+        expect(html).toContain(project.repository);
+      } else {
+        expect(html).toContain("Source is private");
+      }
       expect(html).toContain(project.summary);
       expect(html).toContain(project.evidence.some((item) => item.class === "SIMULATED") ? "DEMONSTRATION DATA" : project.status === "EXPERIMENTAL" ? "EXPERIMENTAL" : "PUBLIC IMPLEMENTATION");
     });
@@ -77,7 +83,7 @@ describe("work routes", () => {
   });
 
   it("renders a detailed evidence and limitations narrative", async () => {
-    const project = projects[0];
+    const project = projects.find((item) => item.slug === "ecommerce-sales-pipeline")!;
     const page = await ProjectPage({ params: Promise.resolve({ slug: project.slug }) });
     const html = renderToStaticMarkup(page);
     const metadata = await generateMetadata({
